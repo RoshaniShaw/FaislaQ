@@ -1,0 +1,24 @@
+# Node modules
+Backend/node_modules/
+Frontend/node_modules/
+# Environment files
+.env
+Backend/.env
+
+# Firebase secrets
+firebase-service-account.json
+
+# Logs
+logs
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Build outputs
+dist/
+build/
+
+# VS Code settings (optional)
+.vscode/

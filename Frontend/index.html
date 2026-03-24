@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>FaislaQ - Faisla kyun</title>
+  <link rel="stylesheet" href="output.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"/>
+  <style>
+    * { font-family: 'Inter', sans-serif; box-sizing: border-box; }
+    body { background: #0d1117; color: #e2e8f0; margin: 0; }
+
+    /* Navbar glass */
+    .navbar { background: rgba(13,17,23,0.92); backdrop-filter: blur(12px); border-bottom: 1px solid rgba(255,255,255,0.06); }
+
+    /* Navbar avatar fix */
+    .navbar .profile-image-wrapper {
+      width: 34px;
+      height: 34px;
+      min-width: 34px;
+      min-height: 34px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .navbar .profile-image-wrapper .profile-image {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border-radius: 9999px;
+      display: block;
+    }
+
+    /* Login button */
+    .login-btn { border: 1px solid rgba(255,255,255,0.2); border-radius: 8px; padding: 6px 16px; font-size: 13px; color: #cbd5e1; background: transparent; cursor: pointer; transition: background 0.2s; }
+.login-btn {
+  border: 1px solid rgba(52,211,153,0.4);
+  border-radius: 10px;
+  padding: 8px 18px;
+  font-size: 13px;
+  color: #d1fae5;
+  background: linear-gradient(135deg, rgba(16,185,129,0.15), rgba(5,150,105,0.1));
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 12px rgba(16,185,129,0.25);
+}
+
+.login-btn:hover {
+  background: linear-gradient(135deg, rgba(16,185,129,0.25), rgba(5,150,105,0.2));
+  box-shadow: 0 0 22px rgba(16,185,129,0.45);
+  transform: translateY(-1px);
+}
+
+    /* Hero section */
+    .hero-section { background: linear-gradient(135deg, #0d1117 0%, #111827 50%, #0d1117 100%); }
+
+    /* Feature card */
+    .feature-card { background: #161d2b; border: 1px solid rgba(255,255,255,0.07); border-radius: 16px; }
+
+    /* News check highlight box */
+    .news-check-box { background: #1a2a2a; border: 1px solid rgba(52,211,153,0.25); border-radius: 12px; }
+
+    /* Content check highlight box */
+    .content-check-box { background: #1a2a2a; border: 1px solid rgba(52,211,153,0.25); border-radius: 12px; }
+
+    /* CTA Button */
+    .cta-btn {
+      background: linear-gradient(90deg, #10b981, #059669);
+      border-radius: 50px;
+      color: white;
+      font-weight: 700;
+      font-size: 18px;
+      padding: 16px 48px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s, box-shadow 0.2s;
+      box-shadow: 0 0 30px rgba(16,185,129,0.35);
+    }
+    .cta-btn:hover { transform: translateY(-2px); box-shadow: 0 0 40px rgba(16,185,129,0.55); }
+
+    /* Green accent text */
+    .text-emerald { color: #34d399; }
+
+    /* Dot bullet */
+    .dot-bullet { list-style: none; padding: 0; }
+    .dot-bullet li { padding-left: 1.2em; position: relative; color: #a0aec0; font-size: 14px; margin-bottom: 6px; }
+    .dot-bullet li::before { content: "•"; color: #34d399; position: absolute; left: 0; }
+    .dot-bullet li span.green { color: #34d399; font-weight: 600; }
+
+    /* Phone mockup image area */
+    .phone-mockup { border-radius: 16px; overflow: hidden; background: #1a1f2e; }
+
+    /* Section divider gradient */
+    .section-bg { background: linear-gradient(180deg, #0d1117 0%, #111827 40%, #0d1117 100%); }
+
+    /* Label badge */
+    .label-badge { font-size: 10px; font-weight: 700; letter-spacing: 1.5px; color: #94a3b8; }
+
+    /* Animated underline for nav links */
+    nav a { position: relative; }
+    nav a::after { content: ''; position: absolute; width: 0; height: 2px; background: #34d399; bottom: -2px; left: 0; transition: width 0.3s; }
+    nav a:hover::after { width: 100%; }
+    nav a.active::after { width: 100%; }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0d1117; }
+    ::-webkit-scrollbar-thumb { background: #1f2937; border-radius: 3px; }
+    /* MODAL */
+.modal {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.7);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 999;
+}
+
+.hidden { display: none; }
+
+.modal-content {
+  background: #111827;
+  padding: 30px;
+  border-radius: 16px;
+  width: 320px;
+  position: relative;
+  border: 1px solid rgba(255,255,255,0.08);
+  box-shadow: 0 0 40px rgba(16,185,129,0.25);
+}
+
+.modal-content h2 {
+  font-size: 18px;
+  margin-bottom: 20px;
+  color: white;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 12px;
+  border-radius: 8px;
+  border: 1px solid rgba(255,255,255,0.1);
+  background: #0d1117;
+  color: white;
+}
+
+.modal-primary-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background: #10b981;
+  color: white;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  margin-top: 5px;
+}
+
+.google-btn {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  background: #1f2937;
+  color: white;
+  border: 1px solid rgba(255,255,255,0.1);
+  cursor: pointer;
+}
+
+.divider {
+  text-align: center;
+  margin: 10px 0;
+  font-size: 12px;
+  color: #6b7280;
+}
+
+.switch-text {
+  font-size: 12px;
+  color: #9ca3af;
+  margin-top: 10px;
+  text-align: center;
+}
+
+.switch-text span {
+  color: #34d399;
+  cursor: pointer;
+}
+
+.close-btn {
+  position: absolute;
+  top: 10px;
+  right: 12px;
+  background: transparent;
+  border: none;
+  color: #9ca3af;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.footer {
+  box-shadow: 0 -10px 40px rgba(0,0,0,0.4);
+}
+
+  </style>
+</head>
+<body>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar sticky top-0 z-50 overflow-visible">
+    <div class="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
+      <!-- Logo -->
+      <div class="flex items-center gap-4">
+        <div class="w-10 h-10 flex items-center justify-center font-bold text-white text-sm">
+          <img src="assets/FaislaQ logo.png" alt="FaislaQ Logo" class="w-full h-full object-cover ">
+        </div>
+        <span class="font-bold text-white text-lg tracking-tight">FaislaQ</span>
+      </div>
+      <!-- Nav links -->
+      <div class="flex items-center gap-8">
+        <a href="#" class="active text-white text-lg font-semibold">Home</a>
+        <a href="verify.html" class="text-slate-400 text-lg font-medium hover:text-white transition-colors">Verify</a>
+        <a href="#" class="text-slate-400 text-lg font-medium hover:text-white transition-colors">About</a>
+      </div>
+      <!-- Auth -->
+      <div class="flex items-center">
+        <button class="login-btn" onclick="openModal()">Login / Sign Up</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section class="hero-section py-20 px-6">
+    <div class="max-w-7xl mx-auto flex flex-col lg:flex-row items-center gap-16">
+      <!-- Left: text -->
+      <div class="flex-1">
+        <h1 class="text-5xl lg:text-6xl font-black text-white leading-tight mb-2">
+          FaislaQ<span class="text-emerald">?</span>
+        </h1>
+        <h2 class="text-2xl lg:text-3xl font-bold text-emerald mb-6">Faisla kyun<br><a class="text-xl lg:text-2xl font-bold text-white mb-6"> Because in the AI era, every claim needs a Judgement.</a></h2>
+        <p class="text-slate-400 text-base leading-relaxed max-w-2xl">
+          In In today's world, a lie travels faster than the truth and AI has given lies a megaphone. Every article you read, every image you see, every news headline you scroll past could be fabricated, manipulated, or generated in seconds.
+          FaislaQ is your second opinion. We break down every claim, cross-examine it from both sides, and deliver a verdict backed by evidence not guesswork.
+          Faisla means judgement. And in 2025, judgement is the most powerful tool you can have.
+        </p>
+      </div>
+      <!-- Right: showcase image -->
+      <div class="flex-1 flex justify-center">
+        <div class="phone-mockup relative w-full max-w-lg h-72 flex items-center justify-center" style="background: linear-gradient(135deg,#111827,#1f2937);">
+          <img src="assets/Real_Or_Fake.png" alt="Real or Fake verification all-in-one" class="w-full h-full object-cover rounded-2xl border border-white/20 shadow-2xl" />
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FEATURE SECTION ========== -->
+  <section class="section-bg py-16 px-6">
+    <div class="max-w-7xl mx-auto">
+      <div class="feature-card p-10">
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-12">
+
+          <!-- LEFT: News Check -->
+          <div>
+            <h3 class="text-2xl lg:text-3xl font-black text-white mb-1">
+              News Check <span class="text-emerald ">V/s</span>
+            </h3>
+            <h3 class="text-2xl lg:text-3xl font-black text-white mb-5">Content Check</h3>
+            <p class="text-slate-400 text-lg leading-relaxed mb-8">
+              1. News Check <br>
+              Made for headlines, articles, and breaking stories. Our agents scour the web from both sides finding evidence for and against every claim then a Judge AI delivers a time-aware verdict with full citations. Because yesterday's truth can be today's misinformation.
+            </p>
+            <p class="text-slate-400 text-lg leading-relaxed mb-8">
+              2. Content Check <br>
+              Built for blogs, captions, essays, and social media text. Your content is split into individual checkable claims, each verified independently using multi-agent reasoning and real-time Google Search grounding so every sentence earns its place.
+            </p>
+            <!-- News Check Box -->
+            <div class="news-check-box p-5">
+              <p class="label-badge mb-4">NEWS CHECK</p>
+              <ul class="dot-bullet">
+                <li>Multi-agent search</li>
+                <li>Pro + contra evidence</li>
+                <li>Judge verdict</li>
+                <li><span class="green">Citations</span></li>
+              </ul>
+            </div>
+            <br>
+            <div class="news-check-box p-5">
+              <p class="label-badge mb-4">Content CHECK</p>
+              <ul class="dot-bullet">
+                <li>LLM(Brain) search</li>
+                <li>Fact Based evidence</li>
+                <li>Judge verdict</li>
+                <li><span class="green">Citations</span></li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- RIGHT: Content Check -->
+          <div>
+            <h3 class="text-2xl lg:text-3xl font-black text-white mb-1">
+              Normal  Mode <span class="text-emerald">V/s</span>
+            </h3>
+            <h3 class="text-2xl lg:text-3xl font-black text-white mb-5">Specialized  Mode</h3>
+            <p class="text-slate-400 text-md leading-relaxed mb-8">
+              1. Normal Mode <br>
+              Got a news article that feels off? A blog post making bold claims? A forwarded WhatsApp message you're not sure about? Normal Mode is built for the written word.
+              Simply paste any text - article, essay, blog, caption, news report, or social media post and FaislaQ gets to work.
+            </p>
+            <p class="text-slate-400 text-sm leading-relaxed mb-8">
+              2. Specialized Mode <br>
+              A picture is worth a thousand words but in the AI era, those words could all be lies. Specialized Mode goes beyond text and steps into the visual world.<br>
+              Upload any image - a viral photo, a suspicious news graphic, a forwarded screenshot along with optional text context, and FaislaQ's AI will first describe everything it sees inside the image, then cross-examine that description against real-world facts to determine whether what you're looking at is True, False, or AI-generated.
+            </p>
+            <!-- Content Check Box -->
+            <div class="content-check-box p-5">
+              <p class="label-badge mb-4">Normal Mode</p>
+              <ul class="dot-bullet">
+                <li><span class="green">Claim-by-claim </span> breakdown</li>
+                <li>Pro evidence + Contra evidence</li>
+                <li><span class="green">Final verdict: True / False / Partially True / Unverifiable</span></li>
+                <li>Confidence score with source citations</li>
+              </ul>
+            </div>
+            <br>
+            <div class="content-check-box p-5">
+              <p class="label-badge mb-4">Specialized Mode</p>
+              <ul class="dot-bullet">
+                <li><span class="green"> AI-powered</span> image description </li>
+                <li>Visual content verification: Real / Fake / AI-Generated</li>
+                <li><span class="green">Full agent pipeline for News Check on images</span></li>
+                <li>Smart rejection for posters, banners & promo content</li>
+              </ul>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- CTA Area -->
+        <div class="mt-12 flex flex-col items-center gap-4">
+          <button class="cta-btn" onclick="handleGetStarted()">
+            Get Started with FaislaQ
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== AUTH MODAL ========== -->
+<div id="authModal" class="modal hidden">
+  <div class="modal-content">
+
+    <h2 id="modalTitle">Login to FaislaQ</h2>
+
+    <input id="email" type="email" placeholder="Enter your email" class="modal-input">
+    <input id="password" type="password" placeholder="Enter your password" class="modal-input">
+
+    <button id="primaryBtn" class="modal-primary-btn">Login</button>
+
+    <div class="divider">OR</div>
+
+    <button class="google-btn flex items-center justify-center gap-2" onclick="googleLogin()">
+
+  <!-- Google SVG -->
+  <svg width="18" height="18" viewBox="0 0 48 48">
+    <path fill="#EA4335" d="M24 9.5c3.4 0 6.4 1.2 8.8 3.1l6.6-6.6C35.5 2.4 30.2 0 24 0 14.7 0 6.7 5.4 2.7 13.3l7.7 6C12.3 13.5 17.7 9.5 24 9.5z"/>
+    <path fill="#34A853" d="M46.1 24.5c0-1.7-.1-3.4-.4-5H24v9.5h12.5c-.5 2.7-2 5-4.2 6.6l6.5 5c3.8-3.5 6-8.6 6-14.1z"/>
+    <path fill="#FBBC05" d="M10.4 28.9c-1-2.7-1-5.6 0-8.3l-7.7-6C.9 18 0 20.9 0 24s.9 6 2.7 9.4l7.7-4.5z"/>
+    <path fill="#4285F4" d="M24 48c6.5 0 12-2.1 16-5.8l-6.5-5c-1.8 1.2-4.2 2-9.5 2-6.3 0-11.7-4-13.6-9.5l-7.7 6C6.7 42.6 14.7 48 24 48z"/>
+  </svg>
+
+  Continue with Google
+</button>
+
+    <p class="switch-text">
+      Don't have an account? 
+      <span onclick="toggleMode()">Create Account</span>
+    </p>
+
+    <button class="close-btn hover:text-red-400 transition-colors duration-200" onclick="closeModal()">✕</button>
+
+  </div>
+</div>
+
+
+<!-- ═══════════ FOOTER ═══════════ -->
+<footer class="footer">
+  <div class="footer-container">
+
+    <!-- LEFT: Logo + Description -->
+    <div class="footer-col footer-brand">
+
+  <!-- Logo + Name -->
+  <div class="flex items-center gap-3 mb-10">
+  <img 
+    src="assets/FaislaQ logo.png" 
+    alt="FaislaQ Logo"
+    class="w-20 h-20 object-contain rounded-lg"
+  >
+  <span class="text-2xl font-extrabold text-white tracking-tight">
+    FaislaQ
+  </span>
+</div>
+
+  <!-- Description -->
+  <p class="footer-desc">
+    We turn misinformation into clarity with the power of AI.
+    FaislaQ helps you verify claims, images, and news instantly
+    using intelligent multi-agent reasoning.
+  </p>
+
+  <!-- Social Icons -->
+  <div class="footer-social">
+    
+    <!-- Globe -->
+    <a href="#">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <circle cx="12" cy="12" r="10"/>
+        <path d="M2 12h20M12 2a15 15 0 010 20M12 2a15 15 0 000 20"/>
+      </svg>
+    </a>
+
+    <!-- Twitter -->
+    <a href="#">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M22 5.8c-.7.3-1.5.5-2.3.6.8-.5 1.4-1.2 1.7-2.1-.8.5-1.7.8-2.6 1C18 4.5 17 4 16 4c-2 0-3.5 1.8-3 3.7-3-.1-5.7-1.6-7.4-3.8-.3.6-.5 1.2-.5 1.9 0 1.3.7 2.5 1.7 3.2-.6 0-1.2-.2-1.7-.5 0 1.8 1.3 3.2 3 3.6-.3.1-.7.2-1 .2-.2 0-.5 0-.7-.1.5 1.5 2 2.6 3.7 2.6A7.1 7.1 0 012 18.6 10 10 0 007.4 20c6.5 0 10.1-5.6 9.9-10.6.7-.5 1.3-1.1 1.8-1.8z"/>
+      </svg>
+    </a>
+
+    <!-- LinkedIn -->
+    <a href="#" class="hover:text-green-400 transition">
+    <svg xmlns="http://www.w3.org/2000/svg" 
+       viewBox="0 0 24 24" 
+       fill="currentColor" 
+       class="w-5 h-5">
+     <path d="M4.98 3.5C4.98 4.88 3.87 6 2.49 6S0 4.88 0 3.5 1.11 1 2.49 1s2.49 1.12 2.49 2.5zM.5 8h4v12h-4V8zm7.5 0h3.6v1.7h.1c.5-1 1.8-2 3.7-2 4 0 4.7 2.6 4.7 6V20h-4v-5.3c0-1.3 0-3-1.9-3s-2.2 1.5-2.2 2.9V20h-4V8z"/>
+     </svg>
+    </a>
+
+    <!-- Instagram -->
+    <a href="#">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+        <rect x="3" y="3" width="18" height="18" rx="5"/>
+        <circle cx="12" cy="12" r="3.5"/>
+        <circle cx="17.5" cy="6.5" r="1"/>
+      </svg>
+    </a>
+
+  </div>
+
+</div>
+
+    <!-- COLUMN 1 -->
+    <div class="footer-col">
+      <h4 class="text-xl font-bold">Quick Links</h4>
+      <a href="index.html" class="text-lg">Home</a>
+      <a href="verify.html" class="text-lg">Verify</a>
+      <a href="#">About</a>
+    </div>
+
+    <!-- COLUMN 2 -->
+    <div class="footer-col">
+      <h4 class="text-xl font-bold">Features</h4>
+      <a href="#" class="text-lg">Claim Analysis</a>
+      <a href="#" class="text-lg">News Check</a>
+      <a href="#" class="text-lg">Image Verification</a>
+    </div>
+
+    <!-- COLUMN 3 -->
+    <div class="footer-col">
+      <h4 class="text-xl font-bold">About</h4>
+      <a href="#" class="text-lg">Contact</a>
+      <a href="#" class="text-lg">Email</a>
+      <a href="#" class="text-lg">Terms of Service</a>
+    </div>
+
+  </div>
+
+  <!-- Bottom -->
+  <div class="footer-bottom text-center text-slate-500 text-xl">
+    © 2026 FaislaQ. All rights reserved.
+  </div>
+</footer>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth-compat.js"></script>
+<script src="main.js"></script>
+</body>
+</html>
